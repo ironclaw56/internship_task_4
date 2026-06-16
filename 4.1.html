@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Instagram Pages Clone</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #f3eef8;
+      padding: 30px;
+      display: flex;
+      justify-content: center;
+      gap: 35px;
+      flex-wrap: wrap;
+    }
+
+    .screen {
+      width: 360px;
+      height: 685px;
+      background: white;
+      border: 1px solid #ddd;
+      overflow: hidden;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.12);
+      position: relative;
+    }
+
+    .topbar {
+      height: 55px;
+      padding: 0 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #eee;
+      font-size: 22px;
+    }
+
+    .username {
+      font-weight: bold;
+      font-size: 22px;
+    }
+
+    .icons {
+      display: flex;
+      gap: 20px;
+      position: relative;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      background: #ff3040;
+      border-radius: 50%;
+      position: absolute;
+      right: -3px;
+      top: -3px;
+    }
+
+    .profile-info {
+      padding: 20px;
+    }
+
+    .profile-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .avatar {
+      width: 95px;
+      height: 95px;
+      background: linear-gradient(135deg, #ff9a9e, #f43b86, #b850b5);
+      border-radius: 50%;
+      position: relative;
+    }
+
+    .avatar::after {
+      content: "+";
+      position: absolute;
+      right: 0;
+      bottom: 5px;
+      background: #2787ff;
+      color: white;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      text-align: center;
+      line-height: 24px;
+      font-weight: bold;
+      border: 2px solid white;
+    }
+
+    .stats {
+      display: flex;
+      gap: 28px;
+      text-align: center;
+    }
+
+    .stats h3 {
+      font-size: 18px;
+    }
+
+    .stats p {
+      font-size: 13px;
+    }
+
+    .bio {
+      margin-top: 14px;
+      line-height: 1.5;
+      font-size: 15px;
+    }
+
+    .bio a {
+      color: #0056a6;
+      text-decoration: none;
+      word-break: break-all;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .buttons button {
+      flex: 1;
+      padding: 9px;
+      background: white;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      font-weight: bold;
+    }
+
+    .highlights {
+      display: flex;
+      gap: 25px;
+      padding: 0 20px 18px;
+      text-align: center;
+      font-size: 12px;
+    }
+
+    .highlight-circle {
+      width: 67px;
+      height: 67px;
+      border-radius: 50%;
+      border: 2px solid #ddd;
+      background: linear-gradient(135deg, #ffb199, #ff3cac, #784ba0);
+      margin-bottom: 6px;
+    }
+
+    .highlight-circle.add {
+      background: white;
+      font-size: 35px;
+      line-height: 60px;
+    }
+
+    .tabs {
+      height: 45px;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      border-top: 1px solid #eee;
+      border-bottom: 1px solid #eee;
+      font-size: 22px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .grid div {
+      height: 120px;
+      border: 1px solid white;
+      background: linear-gradient(135deg, #ffb199, #ff3cac, #784ba0);
+    }
+
+    .stories {
+      display: flex;
+      gap: 15px;
+      padding: 15px;
+      overflow: hidden;
+      border-bottom: 1px solid #eee;
+      text-align: center;
+      font-size: 12px;
+    }
+
+    .story {
+      min-width: 68px;
+    }
+
+    .story-circle {
+      width: 65px;
+      height: 65px;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, #ff9a3d, #ff3cac);
+      margin-bottom: 5px;
+    }
+
+    .story-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: #ffc0cb;
+      border: 3px solid white;
+    }
+
+    .post-head {
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: bold;
+    }
+
+    .post-user {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .mini-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ffb199, #ff3cac);
+    }
+
+    .post-img {
+      height: 255px;
+      background: linear-gradient(135deg, #ff75a0, #ed3fa9, #9b4fc0);
+    }
+
+    .actions {
+      padding: 13px 18px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 25px;
+    }
+
+    .left-actions {
+      display: flex;
+      gap: 18px;
+    }
+
+    .caption {
+      padding: 0 18px;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .caption b {
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    .comments {
+      color: #777;
+      margin-top: 8px;
+    }
+
+    .search-area {
+      padding: 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .search-box {
+      flex: 1;
+      background: #eee;
+      padding: 12px;
+      border-radius: 10px;
+      color: #777;
+      font-size: 16px;
+    }
+
+    .chips {
+      display: flex;
+      gap: 8px;
+      padding: 0 15px 12px;
+      overflow: hidden;
+    }
+
+    .chip {
+      padding: 8px 14px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: bold;
+      white-space: nowrap;
+    }
+
+    .explore-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .explore-grid div {
+      height: 150px;
+      border: 1px solid white;
+      background: linear-gradient(135deg, #ffb199, #ff3cac, #784ba0);
+    }
+
+    .explore-grid .big {
+      grid-column: span 2;
+      grid-row: span 2;
+      height: 300px;
+    }
+
+    .bottom-nav {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 65px;
+      background: white;
+      border-top: 1px solid #ddd;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      font-size: 24px;
+    }
+
+    .active {
+      color: #000;
+      font-weight: bold;
+    }
+
+    .heart {
+      color: #ff3040;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Profile Page -->
+  <section class="screen">
+    <div class="topbar">
+      <div class="username">M Usman</div>
+      <div class="icons">
+        <i class="fa-regular fa-square-plus"></i>
+        <i class="fa-solid fa-bars"></i>
+        <span class="dot"></span>
+      </div>
+    </div>
+
+    <div class="profile-info">
+      <div class="profile-row">
+        <div class="avatar"></div>
+        <div class="stats">
+          <div><h3>15</h3><p>Posts</p></div>
+          <div><h3>250</h3><p>Followers</p></div>
+          <div><h3>350</h3><p>Following</p></div>
+        </div>
+      </div>
+
+      <div class="bio">
+        <b>M Usman</b><br>
+        Bio goes here...<br>
+        <a href="https://app.netlify.com/teams/ironclaw56/projects" target="_blank">
+          https://app.netlify.com/teams/ironclaw56/projects
+        </a>
+      </div>
+
+      <div class="buttons">
+        <button>Edit Profile</button>
+        <button>Share Profile</button>
+        <button>Contact</button>
+      </div>
+    </div>
+
+    <div class="highlights">
+      <div><div class="highlight-circle add">+</div><p>New</p></div>
+      <div><div class="highlight-circle"></div><p>Highlight 1</p></div>
+      <div><div class="highlight-circle"></div><p>Highlight 2</p></div>
+      <div><div class="highlight-circle"></div><p>Highlight 3</p></div>
+    </div>
+
+    <div class="tabs">
+      <i class="fa-solid fa-table-cells"></i>
+      <i class="fa-regular fa-user"></i>
+    </div>
+
+    <div class="grid">
+      <div></div><div></div><div></div>
+      <div></div><div></div><div></div>
+    </div>
+
+    <div class="bottom-nav">
+      <i class="fa-solid fa-house"></i>
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <i class="fa-regular fa-square-plus"></i>
+      <i class="fa-regular fa-heart"></i>
+      <i class="fa-solid fa-user"></i>
+    </div>
+  </section>
+
+  <!-- Feed Page -->
+  <section class="screen">
+    <div class="topbar">
+      <i class="fa-regular fa-camera"></i>
+      <div class="icons">
+        <i class="fa-regular fa-square-plus"></i>
+        <i class="fa-regular fa-paper-plane"></i>
+        <span class="dot"></span>
+      </div>
+    </div>
+
+    <div class="stories">
+      <div class="story"><div class="story-circle"><div class="story-inner"></div></div><p>Your Story</p></div>
+      <div class="story"><div class="story-circle"><div class="story-inner"></div></div><p>user_one</p></div>
+      <div class="story"><div class="story-circle"><div class="story-inner"></div></div><p>user_two</p></div>
+      <div class="story"><div class="story-circle"><div class="story-inner"></div></div><p>user_three</p></div>
+    </div>
+
+    <div class="post-head">
+      <div class="post-user">
+        <div class="mini-avatar"></div>
+        <span>M Usman</span>
+      </div>
+      <i class="fa-solid fa-ellipsis"></i>
+    </div>
+
+    <div class="post-img"></div>
+
+    <div class="actions">
+      <div class="left-actions">
+        <i class="fa-solid fa-heart heart"></i>
+        <i class="fa-regular fa-comment"></i>
+        <i class="fa-regular fa-paper-plane"></i>
+      </div>
+      <i class="fa-regular fa-bookmark"></i>
+    </div>
+
+    <div class="caption">
+      <b>1,234 likes</b>
+      <b>M Usman</b>
+      Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+      <p class="comments">View all 123 comments</p>
+    </div>
+
+    <div class="bottom-nav">
+      <i class="fa-solid fa-house"></i>
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <i class="fa-regular fa-square-plus"></i>
+      <i class="fa-regular fa-heart"></i>
+      <i class="fa-regular fa-user"></i>
+    </div>
+  </section>
+
+  <!-- Explore Page -->
+  <section class="screen">
+    <div class="search-area">
+      <div class="search-box"><i class="fa-solid fa-magnifying-glass"></i> Search</div>
+      <i class="fa-solid fa-expand"></i>
+    </div>
+
+    <div class="chips">
+      <div class="chip">IGTV</div>
+      <div class="chip">Shop</div>
+      <div class="chip">Travel</div>
+      <div class="chip">Decor</div>
+    </div>
+
+    <div class="explore-grid">
+      <div></div>
+      <div class="big"></div>
+      <div></div>
+      <div></div>
+      <div></div>
+      <div></div>
+      <div></div>
+      <div></div>
+    </div>
+
+    <div class="bottom-nav">
+      <i class="fa-regular fa-house"></i>
+      <i class="fa-solid fa-magnifying-glass active"></i>
+      <i class="fa-regular fa-square-plus"></i>
+      <i class="fa-regular fa-heart"></i>
+      <i class="fa-regular fa-user"></i>
+    </div>
+  </section>
+
+</body>
+</html>
